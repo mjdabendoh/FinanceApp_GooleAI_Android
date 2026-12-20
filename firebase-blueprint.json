@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private financial profile and display preferences for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path wildcard."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 80 characters)."
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CHF", "INR", "BRL"],
+          "description": "ISO 4217 3-letter currency code for formatting balances."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "currencyCode", "createdAt", "updatedAt"]
+    },
+    "FinancialAccount": {
+      "title": "Financial Account",
+      "description": "A user-owned wallet, bank account, credit card, cash stash, or investment account.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Account display name (1 to 60 characters)."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["CHECKING", "SAVINGS", "CREDIT", "CASH", "INVESTMENT"],
+          "description": "Type of financial account."
+        },
+        "balanceCents": {
+          "type": "integer",
+          "description": "Current balance in minor currency units (cents)."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Accent color hex string in #RRGGBB format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "accountType", "balanceCents", "colorHex", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "Finance Transaction",
+      "description": "An income or expense ledger entry belonging to a user.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Merchant or description (1 to 100 characters)."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Positive transaction amount in minor currency units (cents)."
+        },
+        "txType": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Transaction direction."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "HOUSING",
+            "FOOD",
+            "TRANSPORT",
+            "UTILITIES",
+            "HEALTH",
+            "SHOPPING",
+            "ENTERTAINMENT",
+            "EDUCATION",
+            "TRAVEL",
+            "SALARY",
+            "FREELANCE",
+            "INVESTMENTS",
+            "GIFT",
+            "SAVINGS",
+            "OTHER"
+          ],
+          "description": "Transaction category."
+        },
+        "accountId": {
+          "type": "string",
+          "description": "Optional linked account document ID or empty string."
+        },
+        "accountName": {
+          "type": "string",
+          "description": "Snapshot of linked account name for display."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month key in YYYY-MM format."
+        },
+        "dayOfMonth": {
+          "type": "integer",
+          "description": "Day of month (1 to 31)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional memo up to 240 characters."
+        },
+        "occurredAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the transaction occurred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "title",
+        "amountCents",
+        "txType",
+        "category",
+        "accountId",
+        "accountName",
+        "monthKey",
+        "dayOfMonth",
+        "occurredAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CategoryBudget": {
+      "title": "Category Budget",
+      "description": "Monthly spending limit for a specific expense category.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "HOUSING",
+            "FOOD",
+            "TRANSPORT",
+            "UTILITIES",
+            "HEALTH",
+            "SHOPPING",
+            "ENTERTAINMENT",
+            "EDUCATION",
+            "TRAVEL",
+            "SAVINGS",
+            "OTHER"
+          ],
+          "description": "Expense category covered by this budget."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month key in YYYY-MM format."
+        },
+        "limitCents": {
+          "type": "integer",
+          "description": "Positive monthly spending limit in cents."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["category", "monthKey", "limitCents", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "Savings Goal",
+      "description": "A user savings target with tracked progress.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Goal title (1 to 80 characters)."
+        },
+        "targetCents": {
+          "type": "integer",
+          "description": "Positive savings target in cents."
+        },
+        "savedCents": {
+          "type": "integer",
+          "description": "Non-negative amount saved so far in cents."
+        },
+        "iconKey": {
+          "type": "string",
+          "enum": ["EMERGENCY", "TRAVEL", "HOME", "CAR", "EDUCATION", "TECH", "RETIREMENT", "OTHER"],
+          "description": "Icon identifier for the goal card."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "targetCents", "savedCents", "iconKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferred currency."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FinancialAccount" },
+      "description": "User-owned financial accounts."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "User-owned income and expense ledger entries."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "User-owned monthly category budgets."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User-owned savings goals."
+    }
+  }
+}
